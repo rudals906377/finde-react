@@ -1,0 +1,21 @@
+{
+  "name": "finde-react",
+  "version": "1.0.0",
+  "description": "FINDE 홈페이지(finde.beauty)를 React 함수형 컴포넌트로 다시 만든 웹프로그래밍 활용 기말 과제",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "private": true
+}
