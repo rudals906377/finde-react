@@ -24,7 +24,25 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--header) + 16px);
+  scroll-padding-top: var(--header);
+}
+
+@media (min-width: 961px) {
+  html:has(.story) {
+    scroll-snap-type: y mandatory;
+  }
+
+  .story-intro,
+  .story-step {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  html:has(.story) main > :not(.story),
+  html:has(.story) .seo-guides,
+  html:has(.story) .site-footer {
+    scroll-snap-align: start;
+  }
 }
 
 body {
@@ -280,7 +298,7 @@ button {
 }
 
 .story-step {
-  min-height: 80vh;
+  min-height: calc(100vh - var(--header));
   display: flex;
   flex-direction: column;
   justify-content: center;
