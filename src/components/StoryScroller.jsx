@@ -1,19 +1,74 @@
 import { useEffect, useRef, useState } from 'react';
-import PhoneFrame from './PhoneFrame.jsx';
+import PhoneFrame, { PcFrame, ScreenLayer, ZoomCard } from './PhoneFrame.jsx';
+
+function StoryStage({ steps, active, onGo }) {
+  const current = steps[active];
+  const pcActive = current?.device === 'pc';
+  const phoneSteps = steps.filter((s) => s.device !== 'pc');
+  const pcSteps = steps.filter((s) => s.device === 'pc');
+  const progress = active < 0 ? 0 : ((active + 1) / steps.length) * 100;
+
+  return (
+    <div className="story-stage">
+      <div className="stage-device" aria-hidden="true">
+        <div className={`phone stage-phone${pcActive ? ' is-hidden' : ''}`}>
+          <div className="phone-screen">
+            <div className={`screen-layer opening${active < 0 ? ' is-active' : ''}`}>
+              <img className="opening-mark" src="/assets/mark.svg" alt="" />
+              <img className="opening-word" src="/assets/wordmark.svg" alt="" />
+            </div>
+            {phoneSteps.map((step) => (
+              <ScreenLayer key={step.id} step={step} active={step === current} />
+            ))}
+          </div>
+        </div>
+
+        {pcSteps.map((step) => (
+          <PcFrame key={step.id} className={`stage-pc${step === current ? ' is-active' : ''}`}>
+            <ScreenLayer step={step} active={step === current} />
+          </PcFrame>
+        ))}
+
+        {steps.map((step) => (
+          <ZoomCard key={step.id} step={step} active={step === current} />
+        ))}
+      </div>
+
+      <div className="story-progress" aria-hidden="true">
+        <span style={{ height: `${progress}%` }} />
+      </div>
+      <ol className="story-dots">
+        {steps.map((step, index) => (
+          <li key={step.id}>
+            <button
+              type="button"
+              className={index === active ? 'is-active' : ''}
+              aria-label={`${index + 1}번째 화면: ${step.title.join(' ')}`}
+              onClick={() => onGo(index)}
+            />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 export default function StoryScroller({ intro, steps }) {
   const [active, setActive] = useState(-1);
   const stepRefs = useRef([]);
+  const introRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(Number(entry.target.dataset.index));
+          if (!entry.isIntersecting) return;
+          setActive(entry.target === introRef.current ? -1 : Number(entry.target.dataset.index));
         });
       },
       { rootMargin: '-45% 0px -45% 0px' },
     );
+    if (introRef.current) observer.observe(introRef.current);
     stepRefs.current.forEach((node) => node && observer.observe(node));
     return () => observer.disconnect();
   }, [steps]);
@@ -22,13 +77,12 @@ export default function StoryScroller({ intro, steps }) {
     stepRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
-  const current = steps[active];
-  const progress = active < 0 ? 0 : ((active + 1) / steps.length) * 100;
-
   return (
     <section className="story" id="story">
       <div className="story-rail">
-        <div className="story-intro">{intro}</div>
+        <div className="story-intro" ref={introRef}>
+          {intro}
+        </div>
         <ol className="story-steps">
           {steps.map((step, index) => (
             <li
@@ -63,35 +117,7 @@ export default function StoryScroller({ intro, steps }) {
         </ol>
       </div>
 
-      <div className="story-stage" aria-hidden="true">
-        <div className="story-stage-inner">
-          {current ? (
-            <PhoneFrame step={current} key={current.id} animate />
-          ) : (
-            <div className="phone phone-opening">
-              <div className="phone-screen">
-                <img className="opening-mark" src="/assets/mark.svg" alt="" />
-                <img className="opening-word" src="/assets/wordmark.svg" alt="" />
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="story-progress">
-          <span style={{ height: `${progress}%` }} />
-        </div>
-        <ol className="story-dots">
-          {steps.map((step, index) => (
-            <li key={step.id}>
-              <button
-                type="button"
-                className={index === active ? 'is-active' : ''}
-                aria-label={`${index + 1}번째 화면: ${step.title.join(' ')}`}
-                onClick={() => goTo(index)}
-              />
-            </li>
-          ))}
-        </ol>
-      </div>
+      <StoryStage steps={steps} active={active} onGo={goTo} />
     </section>
   );
 }
