@@ -3,6 +3,8 @@
 「웹프로그래밍 활용」 기말 과제(Term Project)입니다.
 뷰티 기록 서비스 FINDE의 홈페이지 [finde.beauty](https://finde.beauty)를 React 함수형 컴포넌트로 다시 만들었습니다.
 
+**바로 보기: https://rudals906377.github.io/finde-react/**
+
 - 과목: 웹프로그래밍 활용 (담당교수 민경주)
 - 학과: 인공지능 소프트웨어
 - 학번·이름: 2601110292 오경민
@@ -26,6 +28,8 @@
 - IntersectionObserver(스크롤 위치에 따라 화면 바꾸기), 반응형 CSS
 
 ## 실행 방법
+
+공개 주소는 `npm run build` 결과(`dist`)를 `gh-pages` 가지에 올려 GitHub Pages로 보여 줍니다.
 
 ```bash
 npm install

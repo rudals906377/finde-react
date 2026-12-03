@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import StoreLinks from '../components/StoreLinks.jsx';
+import { asset } from '../asset.js';
 
 const sections = [
   {
@@ -35,7 +36,7 @@ export default function GuidePage() {
             <h2>{section.title}</h2>
             <p>{section.body}</p>
           </div>
-          <img src={`/assets/story/${section.image}-zoom.webp`} alt="" loading="lazy" />
+          <img src={asset(`story/${section.image}-zoom.webp`)} alt="" loading="lazy" />
         </section>
       ))}
 

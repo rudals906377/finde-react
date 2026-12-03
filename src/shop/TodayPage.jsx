@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCustomerName, useShop } from './ShopContext.jsx';
 import { todayKey, won } from './demoData.js';
 import Modal from './Modal.jsx';
+import { asset } from '../asset.js';
 
 const onboardingSteps = [
   { key: 'profile', title: '매장 프로필 채우기', desc: '사진·주소·영업시간이 있으면 고객이 찾기 쉬워요', to: '../profile' },
@@ -137,7 +138,7 @@ export default function TodayPage() {
       {qrOpen && (
         <Modal title={`${state.shop.name} 고객용 FINDE QR`} onClose={() => setQrOpen(false)}>
           <div className="qr-box">
-            <img src="/assets/mark.svg" alt="" width="96" />
+            <img src={asset('mark.svg')} alt="" width="96" />
             <p>
               발급 코드: <strong>{state.shop.code.toUpperCase()}</strong>
             </p>

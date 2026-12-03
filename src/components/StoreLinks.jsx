@@ -1,9 +1,11 @@
+import { asset } from '../asset.js';
+
 export const APP_STORE_URL = 'https://apps.apple.com/kr/app/id6816167381';
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.finde.mobile';
 
 const stores = [
-  { key: 'ios', device: 'iPhone', name: 'App Store', url: APP_STORE_URL, qr: '/assets/qr-app-store.svg' },
-  { key: 'android', device: 'Android', name: 'Google Play', url: PLAY_STORE_URL, qr: '/assets/qr-google-play.svg' },
+  { key: 'ios', device: 'iPhone', name: 'App Store', url: APP_STORE_URL, qr: asset('qr-app-store.svg') },
+  { key: 'android', device: 'Android', name: 'Google Play', url: PLAY_STORE_URL, qr: asset('qr-google-play.svg') },
 ];
 
 export default function StoreLinks() {

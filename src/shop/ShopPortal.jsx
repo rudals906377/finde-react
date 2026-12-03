@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { ShopProvider, useShop } from './ShopContext.jsx';
 import ShopLogin from './ShopLogin.jsx';
+import { asset } from '../asset.js';
 
 const LOGIN_KEY = 'finde-react-shop-login';
 
@@ -43,7 +44,7 @@ function PortalShell({ owner, onLogout }) {
           <span />
         </button>
         <Link to="/" className="portal-brand">
-          <img src="/assets/horizontal.svg" alt="FINDE" width="108" height="23" />
+          <img src={asset('horizontal.svg')} alt="FINDE" width="108" height="23" />
           <span>매장관리</span>
         </Link>
         <div className="portal-user">

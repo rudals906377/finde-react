@@ -1,3 +1,5 @@
+import { asset } from '../asset.js';
+
 function Ring({ ring }) {
   if (!ring) return null;
   const [left, top, width, height] = ring;
@@ -17,7 +19,7 @@ export function ZoomCard({ step, active = true }) {
       style={{ '--zr': step.zr, '--zy': `${step.zy}%` }}
       aria-hidden={!active}
     >
-      <img src={`/assets/story/${step.image}-zoom.webp`} alt={active ? step.zoomAlt : ''} />
+      <img src={asset(`story/${step.image}-zoom.webp`)} alt={active ? step.zoomAlt : ''} />
     </div>
   );
 }
@@ -25,7 +27,7 @@ export function ZoomCard({ step, active = true }) {
 export function ScreenLayer({ step, active }) {
   return (
     <div className={`screen-layer${active ? ' is-active' : ''}`} aria-hidden={!active}>
-      <img src={`/assets/story/${step.image}-screen.webp`} alt={active ? step.screenAlt : ''} />
+      <img src={asset(`story/${step.image}-screen.webp`)} alt={active ? step.screenAlt : ''} />
       <Ring ring={step.ring} />
     </div>
   );

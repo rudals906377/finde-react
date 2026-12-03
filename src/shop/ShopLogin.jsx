@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { asset } from '../asset.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -29,7 +30,7 @@ export default function ShopLogin({ onLogin }) {
     <div className="login-page">
       <header className="login-header">
         <Link to="/">
-          <img src="/assets/horizontal.svg" alt="FINDE" width="120" height="26" />
+          <img src={asset('horizontal.svg')} alt="FINDE" width="120" height="26" />
         </Link>
         <Link to="/" className="text-button">
           홈페이지로

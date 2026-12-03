@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import PhoneFrame, { PcFrame, ScreenLayer, ZoomCard } from './PhoneFrame.jsx';
+import { asset } from '../asset.js';
 
 function StoryStage({ steps, active, onGo }) {
   const current = steps[active];
@@ -14,8 +15,8 @@ function StoryStage({ steps, active, onGo }) {
         <div className={`phone stage-phone${pcActive ? ' is-hidden' : ''}`}>
           <div className="phone-screen">
             <div className={`screen-layer opening${active < 0 ? ' is-active' : ''}`}>
-              <img className="opening-mark" src="/assets/mark.svg" alt="" />
-              <img className="opening-word" src="/assets/wordmark.svg" alt="" />
+              <img className="opening-mark" src={asset('mark.svg')} alt="" />
+              <img className="opening-word" src={asset('wordmark.svg')} alt="" />
             </div>
             {phoneSteps.map((step) => (
               <ScreenLayer key={step.id} step={step} active={step === current} />

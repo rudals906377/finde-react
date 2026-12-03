@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { asset } from '../asset.js';
 
 const sectionLinks = {
   '/': [
@@ -34,7 +35,7 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <Link className="brand" to="/" aria-label="FINDE 처음으로">
-        <img src="/assets/horizontal.svg" alt="FINDE" width="132" height="28" />
+        <img src={asset('horizontal.svg')} alt="FINDE" width="132" height="28" />
       </Link>
 
       <nav className="audience-nav" aria-label="이용 대상">

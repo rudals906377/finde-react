@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useShop } from './ShopContext.jsx';
 import { PROCEDURES, won } from './demoData.js';
+import { asset } from '../asset.js';
 
 const FIELDS = [
   { key: 'name', label: '매장 이름', max: 30 },
@@ -105,7 +106,7 @@ export default function ProfilePage() {
           <div className="phone preview-phone">
             <div className="phone-screen preview-screen">
               <div className="preview-cover">
-                <img src="/assets/mark.svg" alt="" width="64" />
+                <img src={asset('mark.svg')} alt="" width="64" />
               </div>
               <div className="preview-body">
                 <span className="tag is-brand">{form.category}</span>

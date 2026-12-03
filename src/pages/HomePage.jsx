@@ -3,6 +3,7 @@ import StoryScroller from '../components/StoryScroller.jsx';
 import FaqList from '../components/FaqList.jsx';
 import StoreLinks, { APP_STORE_URL, PLAY_STORE_URL } from '../components/StoreLinks.jsx';
 import { customerFaq, customerSteps } from '../data/stories.js';
+import { asset } from '../asset.js';
 
 function HomeIntro() {
   return (
@@ -45,7 +46,7 @@ export default function HomePage() {
       </section>
 
       <section className="start-section" id="start">
-        <img className="start-logo" src="/assets/horizontal.svg" alt="FINDE" width="150" height="32" />
+        <img className="start-logo" src={asset('horizontal.svg')} alt="FINDE" width="150" height="32" />
         <h2>
           나를 알아가는 과정,
           <br />

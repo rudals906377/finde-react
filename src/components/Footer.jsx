@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { asset } from '../asset.js';
 
 const policyLinks = [
   { href: 'https://finde.beauty/privacy', label: '개인정보 처리방침' },
@@ -28,7 +29,7 @@ export default function Footer() {
       </section>
       <footer className="site-footer">
         <Link className="footer-brand" to="/" aria-label="FINDE 처음으로">
-          <img src="/assets/horizontal.svg" alt="FINDE" width="110" height="24" />
+          <img src={asset('horizontal.svg')} alt="FINDE" width="110" height="24" />
         </Link>
         <nav aria-label="정책과 고객 지원">
           {policyLinks.map((link) => (
